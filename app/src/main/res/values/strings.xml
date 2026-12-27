@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Jira Auto Answer</string>
+    <string name="permission_missing">Not working yet: Android must allow this app to control calls. With the phone connected to a computer, run:\n\nadb shell appops set %1$s MANAGE_ONGOING_CALLS allow\n\nThen reopen this app.</string>
+    <string name="enabled">Answer Jira calls automatically</string>
+    <string name="from">From %1$s</string>
+    <string name="to">To %1$s</string>
+    <string name="all_day">Same start and end time means all day.</string>
+    <string name="history">Answered calls</string>
+    <string name="history_empty">No calls answered yet.</string>
+    <string name="keys">Keys to press after answering</string>
+    <string name="keys_explain">Pressed in this order. In Jira\'s phone menu, 3 acknowledges the alert and 0 ends the call.</string>
+    <string name="key_wait">Wait</string>
+    <string name="key_wait_description">Seconds to wait</string>
+    <string name="key_press">seconds, press</string>
+    <string name="key_press_description">Key to press</string>
+    <string name="key_remove">Remove</string>
+    <string name="key_add">Add key</string>
+    <string name="numbers">Jira phone numbers, one per line</string>
+    <!-- From https://resources.opsgenie.com/resources/notifications/jiraops/JSM_Ops_vCard.vcf -->
+    <string name="default_numbers" translatable="false">+12545408400\n+12545408401\n+12545408402\n+12545408403\n+12058750031\n+12058750032\n+12058750033\n+12058750034\n+12058756801\n+12058756802\n+861086391403\n+861052253349\n+861052253354\n+12013453881\n+12013454439\n+12013456114\n+12013505773\n8605\n+551149359387</string>
+</resources>
