@@ -1,0 +1,31 @@
+name: Bug report
+description: The app missed a call, pressed the wrong key, or something else went wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Remove phone numbers and alert details you don't want to make public.
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model and Android version
+      placeholder: Galaxy S24+, Android 17
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: "1.2"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "Right after the call, run: adb logcat -d -s JiraAnswer"
+      render: text
