@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">Jira Auto Answer</string>
     <string name="permission_missing">Not working yet: Android must allow this app to control calls. With the phone connected to a computer, run:\n\nadb shell appops set %1$s MANAGE_ONGOING_CALLS allow\n\nThen reopen this app.</string>
+    <string name="battery_missing">Your phone may pause this app during a call to save battery. Then it presses keys late or not at all, and the alert may stay open.</string>
+    <string name="battery_allow">Allow background use</string>
     <string name="enabled">Answer Jira calls automatically</string>
     <string name="from">From %1$s</string>
     <string name="to">To %1$s</string>

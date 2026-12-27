@@ -7,8 +7,8 @@ android {
         applicationId = "com.luizfmdr.jiraanswer"
         minSdk = 31 // MANAGE_ONGOING_CALLS does not exist before Android 12
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
 }
 

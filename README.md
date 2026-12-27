@@ -28,9 +28,10 @@ If your phone has a work profile or Samsung Secure Folder, add `--user 0` after 
 
 ## Set up
 
-1. Open the app, choose your hours and turn the switch on.
-2. Trigger a test alert during those hours.
-3. Check in Jira that the alert is acknowledged. If it is still open, increase the wait before the first key.
+1. Open the app and tap **Allow background use**. Without it, some phones, including Samsung ones, pause the app during a call and keys are pressed late or not at all.
+2. Choose your hours and turn the switch on.
+3. Trigger a test alert during those hours.
+4. Check in Jira that the alert is acknowledged. If it is still open, increase the wait before the first key.
 
 The number list starts with the numbers from [Atlassian's contact card](https://support.atlassian.com/jira-service-management-cloud/docs/set-up-sms-and-voice-notifications/). Add yours if Jira calls you from another one. The same page explains what each key does.
 

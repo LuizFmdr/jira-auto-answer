@@ -1,9 +1,13 @@
 package com.luizfmdr.jiraanswer
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.TimePickerDialog
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.os.PowerManager
+import android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
 import android.telecom.TelecomManager
 import android.text.Editable
 import android.text.TextWatcher
@@ -23,6 +27,7 @@ import java.time.format.DateTimeFormatter
 class MainActivity : Activity() {
     private lateinit var settings: Settings
 
+    @SuppressLint("BatteryLife") // a Play Store rule, and this app is not published there
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.main)
@@ -34,6 +39,11 @@ class MainActivity : Activity() {
         }
         timeButton(R.id.from, R.string.from, { settings.from }) { settings.copy(from = it) }
         timeButton(R.id.to, R.string.to, { settings.to }) { settings.copy(to = it) }
+        findViewById<Button>(R.id.battery_allow).setOnClickListener {
+            startActivity(
+                Intent(ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.fromParts("package", packageName, null)),
+            )
+        }
         findViewById<Button>(R.id.history).setOnClickListener {
             startActivity(Intent(this, HistoryActivity::class.java))
         }
@@ -55,6 +65,8 @@ class MainActivity : Activity() {
             val granted = getSystemService(TelecomManager::class.java).hasManageOngoingCallsPermission()
             visibility = if (granted) View.GONE else View.VISIBLE
         }
+        val exempt = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
+        findViewById<View>(R.id.battery).visibility = if (exempt) View.GONE else View.VISIBLE
     }
 
     private fun update(new: Settings) {

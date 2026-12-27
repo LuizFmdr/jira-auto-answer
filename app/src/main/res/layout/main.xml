@@ -25,6 +25,26 @@
             android:textColor="?android:attr/colorError"
             android:textIsSelectable="true" />
 
+        <LinearLayout
+            android:id="@+id/battery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/battery_missing"
+                android:textColor="?android:attr/colorError" />
+
+            <Button
+                android:id="@+id/battery_allow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/battery_allow" />
+        </LinearLayout>
+
         <Switch
             android:id="@+id/enabled"
             android:layout_width="match_parent"
