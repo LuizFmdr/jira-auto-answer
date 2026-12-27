@@ -15,16 +15,10 @@ Your normal phone app stays the default.
 
 ## Install
 
-Build the app with JDK 17 or newer and the Android SDK:
+Download the APK from the [latest release](https://github.com/LuizFmdr/jira-auto-answer/releases/latest). Connect the phone with USB debugging on, then install the app and give it permission:
 
 ```sh
-./gradlew assembleDebug
-```
-
-Install it and give it permission:
-
-```sh
-adb install app/build/outputs/apk/debug/app-debug.apk
+adb install jira-auto-answer-1.2.apk
 adb shell appops set com.luizfmdr.jiraanswer MANAGE_ONGOING_CALLS allow
 ```
 
@@ -50,13 +44,9 @@ The number list starts with the numbers from [Atlassian's contact card](https://
 
 The app has no internet permission. Its settings and the list of answered calls are stored on the phone, and Android may include them in your device backup.
 
-## Development
+## Contributing
 
-```sh
-./gradlew testDebugUnitTest lintDebug
-```
-
-`AnswerService.kt` decides which calls to answer and presses the keys. To simulate a call on an emulator, run `adb emu gsm call 12545408400`.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to build the app, simulate calls and send a pull request.
 
 ## License
 
