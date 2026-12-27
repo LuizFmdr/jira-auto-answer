@@ -18,7 +18,7 @@ Your normal phone app stays the default.
 Download the APK from the [latest release](https://github.com/LuizFmdr/jira-auto-answer/releases/latest). Connect the phone with USB debugging on, then install the app and give it permission:
 
 ```sh
-adb install jira-auto-answer-1.2.apk
+adb install jira-auto-answer-1.3.apk
 adb shell appops set com.luizfmdr.jiraanswer MANAGE_ONGOING_CALLS allow
 ```
 
