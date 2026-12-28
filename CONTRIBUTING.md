@@ -16,7 +16,7 @@ The emulator can simulate calls, so you don't need a real alert:
 
 ```sh
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell appops set com.luizfmdr.jiraanswer MANAGE_ONGOING_CALLS allow
+adb shell appops set com.redeyesforge.jiraanswer MANAGE_ONGOING_CALLS allow
 adb emu gsm call 12545408400
 adb logcat -s JiraAnswer
 ```
