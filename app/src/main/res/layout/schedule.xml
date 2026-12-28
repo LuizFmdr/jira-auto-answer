@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/schedule"
+    android:orientation="vertical"
+    android:paddingHorizontal="18dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="16dp">
+
+    <Switch
+        android:id="@+id/enabled"
+        style="@style/Heading"
+        android:minHeight="48dp"
+        android:showText="false"
+        android:splitTrack="false"
+        android:switchMinWidth="56dp"
+        android:switchPadding="8dp"
+        android:text="@string/enabled"
+        android:textColor="@android:color/white"
+        android:textSize="20sp"
+        android:thumb="@drawable/switch_thumb"
+        android:track="@drawable/switch_track" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:baselineAligned="false">
+
+        <LinearLayout
+            android:id="@+id/from"
+            style="@style/TimeField">
+
+            <TextView
+                style="@style/TimeLabel"
+                android:text="@string/from" />
+
+            <TextView
+                android:id="@+id/from_time"
+                style="@style/TimeValue" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/to"
+            style="@style/TimeField"
+            android:layout_marginStart="12dp">
+
+            <TextView
+                style="@style/TimeLabel"
+                android:text="@string/to" />
+
+            <TextView
+                android:id="@+id/to_time"
+                style="@style/TimeValue" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/schedule_hint"
+        style="@style/Description"
+        android:layout_marginTop="12dp"
+        android:drawableStart="@drawable/ic_repeat"
+        android:drawablePadding="8dp"
+        android:gravity="center_vertical"
+        android:textColor="#EEF0FF" />
+</LinearLayout>

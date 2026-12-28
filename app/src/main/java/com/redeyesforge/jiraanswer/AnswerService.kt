@@ -1,4 +1,4 @@
-package com.luizfmdr.jiraanswer
+package com.redeyesforge.jiraanswer
 
 import android.os.Handler
 import android.os.Looper

@@ -1,8 +1,9 @@
-package com.luizfmdr.jiraanswer
+package com.redeyesforge.jiraanswer
 
 import android.app.Activity
 import android.os.Bundle
 import android.text.format.DateUtils
+import android.view.View
 import android.widget.ListView
 import android.widget.SimpleAdapter
 
@@ -10,6 +11,7 @@ class HistoryActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.history)
+        findViewById<View>(R.id.back).setOnClickListener { finish() }
         findViewById<ListView>(R.id.calls).emptyView = findViewById(R.id.empty)
     }
 
@@ -19,8 +21,8 @@ class HistoryActivity : Activity() {
             mapOf("time" to formatTime(it.atMillis), "number" to it.number)
         }
         findViewById<ListView>(R.id.calls).adapter = SimpleAdapter(
-            this, rows, android.R.layout.simple_list_item_2,
-            arrayOf("time", "number"), intArrayOf(android.R.id.text1, android.R.id.text2),
+            this, rows, R.layout.history_row,
+            arrayOf("number", "time"), intArrayOf(android.R.id.text1, android.R.id.text2),
         )
     }
 

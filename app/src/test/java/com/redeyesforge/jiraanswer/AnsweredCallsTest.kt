@@ -1,4 +1,4 @@
-package com.luizfmdr.jiraanswer
+package com.redeyesforge.jiraanswer
 
 import org.junit.Assert.assertEquals
 import org.junit.Rule

@@ -1,0 +1,17 @@
+<resources>
+    <color name="canvas">#10121E</color>
+    <color name="surface">#1C2030</color>
+    <color name="outline">#2B334A</color>
+    <color name="ink">#F2F4FF</color>
+    <color name="secondary">#B8C1D7</color>
+    <color name="accent">#B5B6FF</color>
+    <color name="accent_soft">#2C305A</color>
+    <color name="field">#141827</color>
+    <color name="field_border">#49516A</color>
+    <color name="schedule_start">#463CA7</color>
+    <color name="schedule_end">#263F94</color>
+    <color name="setup">#32271B</color>
+    <color name="setup_border">#61492C</color>
+    <color name="setup_ink">#FFD69A</color>
+    <color name="setup_action">#594223</color>
+</resources>

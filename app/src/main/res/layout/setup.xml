@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/setup"
+    style="@style/Section"
+    android:background="@drawable/setup">
+
+    <TextView
+        style="@style/Heading"
+        android:drawableStart="@drawable/ic_warning"
+        android:text="@string/setup"
+        android:textColor="@color/setup_ink" />
+
+    <LinearLayout
+        android:id="@+id/permission"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Description"
+            android:text="@string/permission_missing"
+            android:textColor="@color/setup_ink" />
+
+        <TextView
+            android:id="@+id/command"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/command"
+            android:breakStrategy="simple"
+            android:fontFamily="monospace"
+            android:hyphenationFrequency="none"
+            android:lineSpacingExtra="2dp"
+            android:minHeight="48dp"
+            android:padding="10dp"
+            android:textColor="@color/setup_ink"
+            android:textDirection="ltr"
+            android:textIsSelectable="true"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/battery"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Description"
+            android:layout_marginTop="10dp"
+            android:text="@string/battery_missing"
+            android:textColor="@color/setup_ink" />
+
+        <Button
+            android:id="@+id/battery_allow"
+            style="@style/Action"
+            android:layout_width="match_parent"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/background_action"
+            android:text="@string/battery_allow"
+            android:textColor="@color/setup_ink" />
+    </LinearLayout>
+</LinearLayout>

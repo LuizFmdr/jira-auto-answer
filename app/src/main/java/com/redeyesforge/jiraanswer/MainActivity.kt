@@ -1,4 +1,4 @@
-package com.luizfmdr.jiraanswer
+package com.redeyesforge.jiraanswer
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -37,14 +37,19 @@ class MainActivity : Activity() {
             isChecked = settings.enabled
             setOnCheckedChangeListener { _, on -> update(settings.copy(enabled = on)) }
         }
-        timeButton(R.id.from, R.string.from, { settings.from }) { settings.copy(from = it) }
-        timeButton(R.id.to, R.string.to, { settings.to }) { settings.copy(to = it) }
+        findViewById<View>(R.id.from).setOnClickListener {
+            pickTime(settings.from) { settings.copy(from = it) }
+        }
+        findViewById<View>(R.id.to).setOnClickListener {
+            pickTime(settings.to) { settings.copy(to = it) }
+        }
+        findViewById<TextView>(R.id.command).text = getString(R.string.permission_command, packageName)
         findViewById<Button>(R.id.battery_allow).setOnClickListener {
             startActivity(
                 Intent(ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.fromParts("package", packageName, null)),
             )
         }
-        findViewById<Button>(R.id.history).setOnClickListener {
+        findViewById<View>(R.id.history).setOnClickListener {
             startActivity(Intent(this, HistoryActivity::class.java))
         }
         settings.keys.forEach(::addKeyRow)
@@ -60,12 +65,11 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        findViewById<TextView>(R.id.permission).apply {
-            text = getString(R.string.permission_missing, packageName)
-            val granted = getSystemService(TelecomManager::class.java).hasManageOngoingCallsPermission()
-            visibility = if (granted) View.GONE else View.VISIBLE
-        }
+        showSchedule()
+        val granted = getSystemService(TelecomManager::class.java).hasManageOngoingCallsPermission()
         val exempt = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
+        findViewById<View>(R.id.setup).visibility = if (granted && exempt) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.permission).visibility = if (granted) View.GONE else View.VISIBLE
         findViewById<View>(R.id.battery).visibility = if (exempt) View.GONE else View.VISIBLE
     }
 
@@ -76,21 +80,26 @@ class MainActivity : Activity() {
 
     private fun addKeyRow(press: KeyPress) {
         val rows = findViewById<LinearLayout>(R.id.keys)
+        val labels = findViewById<View>(R.id.key_labels)
+        labels.visibility = View.VISIBLE
         val row = layoutInflater.inflate(R.layout.key_row, rows, false)
         row.findViewById<EditText>(R.id.seconds).apply {
             setText(press.waitSeconds.toString())
             onTextChanged { saveKeys() }
         }
         row.findViewById<Spinner>(R.id.key).apply {
-            adapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, PHONE_KEYS)
+            adapter = ArrayAdapter(context, R.layout.key_value, PHONE_KEYS).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
             setSelection(PHONE_KEYS.indexOf(press.key))
             onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
                 override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) = saveKeys()
                 override fun onNothingSelected(parent: AdapterView<*>) = Unit
             }
         }
-        row.findViewById<Button>(R.id.remove).setOnClickListener {
+        row.findViewById<View>(R.id.remove).setOnClickListener {
             rows.removeView(row)
+            if (rows.childCount == 0) labels.visibility = View.GONE
             saveKeys()
         }
         rows.addView(row)
@@ -108,18 +117,23 @@ class MainActivity : Activity() {
         update(settings.copy(keys = keys))
     }
 
-    private fun timeButton(id: Int, label: Int, get: () -> LocalTime, with: (LocalTime) -> Settings) {
-        val button = findViewById<Button>(id)
-        val is24Hour = DateFormat.is24HourFormat(this)
-        val format = DateTimeFormatter.ofPattern(if (is24Hour) "HH:mm" else "h:mm a")
-        fun show() { button.text = getString(label, get().format(format)) }
-        show()
-        button.setOnClickListener {
-            TimePickerDialog(this, { _, hour, minute ->
-                update(with(LocalTime.of(hour, minute)))
-                show()
-            }, get().hour, get().minute, is24Hour).show()
+    private fun showSchedule() {
+        val format = DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(this)) "HH:mm" else "h:mm a")
+        findViewById<TextView>(R.id.from_time).text = settings.from.format(format)
+        findViewById<TextView>(R.id.to_time).text = settings.to.format(format)
+        val hint = when {
+            settings.from == settings.to -> R.string.all_day
+            settings.from > settings.to -> R.string.overnight
+            else -> R.string.same_day
         }
+        findViewById<TextView>(R.id.schedule_hint).setText(hint)
+    }
+
+    private fun pickTime(time: LocalTime, with: (LocalTime) -> Settings) {
+        TimePickerDialog(this, { _, hour, minute ->
+            update(with(LocalTime.of(hour, minute)))
+            showSchedule()
+        }, time.hour, time.minute, DateFormat.is24HourFormat(this)).show()
     }
 
     private fun EditText.onTextChanged(action: (String) -> Unit) =
