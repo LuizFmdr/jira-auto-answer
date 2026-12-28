@@ -27,7 +27,9 @@ Your normal phone app stays the default.
 
 > **Switching from the v1.3 release or earlier?** Turn off auto-answer in the old app first. Android installs `com.redeyesforge.jiraanswer` as a separate app. Your settings and call history stay in the old app. Grant call access again and check your settings before you enable the new app.
 
-Download the APK from the [latest release](../../releases/latest) or [build it locally](CONTRIBUTING.md#set-up). Connect your phone with USB debugging on. Replace `app-debug.apk` with the path to your APK.
+For a published APK, open **Releases** on the repository home page. To try the version shown above, [build the APK locally](CONTRIBUTING.md#set-up).
+
+Connect your phone with USB debugging on. Replace `app-debug.apk` with the path to your APK.
 
 If your phone has a work profile or Samsung Secure Folder, add `--user 0` after `install` and after `appops set`.
 
