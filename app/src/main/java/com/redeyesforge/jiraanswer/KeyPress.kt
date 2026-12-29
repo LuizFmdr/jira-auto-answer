@@ -1,4 +1,4 @@
-package com.luizfmdr.jiraanswer
+package com.redeyesforge.jiraanswer
 
 /** Press [key] once [waitSeconds] have passed since the call was answered, or since the previous key. */
 data class KeyPress(val key: Char, val waitSeconds: Int)

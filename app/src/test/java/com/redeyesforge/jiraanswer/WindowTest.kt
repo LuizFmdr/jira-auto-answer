@@ -1,4 +1,4 @@
-package com.luizfmdr.jiraanswer
+package com.redeyesforge.jiraanswer
 
 import java.time.LocalTime
 import org.junit.Assert.assertEquals
